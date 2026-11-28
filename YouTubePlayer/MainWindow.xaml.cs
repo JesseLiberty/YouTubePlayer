@@ -141,7 +141,8 @@ public partial class MainWindow : Window
             "\u2022 You can undo the last hide by clicking the undo button.\n" +
             "\u2022 An asterisk indicates a new entry.\n" +
             "\u2022 One check indicates partially read while two checks indicate finished.\n" +
-            "\u2022 AI indicates a video having to do with artificial intelligence.\n";
+            "\u2022 AI indicates a video having to do with artificial intelligence.\n" +
+            "\u2022 Click collapse button to see just the titles\n";
         MessageBox.Show(this, instructions, "YouTube Player", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
