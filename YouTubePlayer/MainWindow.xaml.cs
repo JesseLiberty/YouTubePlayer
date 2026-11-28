@@ -17,6 +17,15 @@ namespace YouTubePlayer;
 
 public partial class MainWindow : Window
 {
+    public static readonly DependencyProperty AreCardsCollapsedProperty =
+        DependencyProperty.Register(nameof(AreCardsCollapsed), typeof(bool), typeof(MainWindow));
+
+    public bool AreCardsCollapsed
+    {
+        get => (bool)GetValue(AreCardsCollapsedProperty);
+        set => SetValue(AreCardsCollapsedProperty, value);
+    }
+
     private const string HiddenVideosFile = "hidden-videos.json";
     private const string ColumnOrderFile = "column-order.json";
     private const string VideoOrderFile = "video-order.json";
@@ -117,6 +126,7 @@ public partial class MainWindow : Window
             "\u2022 Double click on a card (or the details page) to go to the video at last offset viewed\n" +
             "\u2022 Single click on a card to open its details and copy its URL to the clipboard\n" +
             "\u2022 Drag a card to reorder videos within its column\n" +
+            "\u2022 Click Collapse or Expand to switch between titles and full cards.\n" +
             "\u2022 Drag a column header to reorder the columns (except first column)\n" +
             "\u2022 Right click on the card to toggle important ( ! ) and add to the important (first) column\n" +
             "\u2022 If chapters are listed, clicking on one will bring you to the video at that offset.\n" +
@@ -150,6 +160,12 @@ public partial class MainWindow : Window
     }
 
     private async void SyncButton_Click(object sender, RoutedEventArgs e) => await StartSyncAsync();
+
+    private void CollapseButton_Click(object sender, RoutedEventArgs e)
+    {
+        AreCardsCollapsed = !AreCardsCollapsed;
+        CollapseButton.Content = AreCardsCollapsed ? "Expand" : "Collapse";
+    }
 
     private async void SyncTimer_Tick(object? sender, EventArgs e)
     {
