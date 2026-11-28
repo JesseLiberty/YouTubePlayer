@@ -15,6 +15,7 @@ A player for syncing with and managing your YouTube subscriptions, available as 
 * Delete videos from your list to avoid clutter
 * Drag and drop lists of videos to reorder
 * Drag and drop cards within list
+* Collapse desktop cards to their titles and expand them again without losing card actions
 * Yellow AI labels identify videos with AI keywords or a model-estimated AI probability strictly greater than 80%
 
 ## Choose how to run
@@ -65,6 +66,10 @@ On Windows, with WebView2 Runtime installed:
 ```powershell
 dotnet run --project YouTubePlayer
 ```
+
+Click **Collapse** to show only video titles and their remove buttons; click
+**Expand** to restore the full cards. Single-click, double-click, right-click,
+and drag actions continue to work in either view.
 
 Videos open in a normal, resizable 1280 x 800 window, centered on the main window.
 Use the window's maximize button to enlarge it when desired.

@@ -50,6 +50,7 @@ internal static class Program
             window.Show();
             window.UpdateLayout();
             VerifySyncControls(window);
+            CollapseVerification.Run(window, columns);
             var viewer = Descendants<ScrollViewer>(window)
                 .First(v => v.HorizontalScrollBarVisibility == ScrollBarVisibility.Auto);
             Require(viewer.ComputedHorizontalScrollBarVisibility == Visibility.Visible,
@@ -226,7 +227,7 @@ internal static class Program
         schedule.SetFrequency(SyncFrequency.Never, now);
         update.Invoke(window, [now]);
         var originalTitle = window.Title;
-        Require(originalTitle.EndsWith("Jesse Liberty"), "Countdown changed the base title.");
+        Require(originalTitle.Contains("Jesse Liberty | Build #: "), "Countdown changed the base title.");
         schedule.SetFrequency(SyncFrequency.OneHour, now);
         update.Invoke(window, [now]);
         Require(window.Title == originalTitle + " - Time To Sync: 00:02:00", "Two-minute countdown is incorrect.");
