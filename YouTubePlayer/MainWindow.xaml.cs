@@ -7,7 +7,6 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using YouTubePlayer.Models;
 using YouTubePlayer.Services;
@@ -136,7 +135,7 @@ public partial class MainWindow : Window
             "\u2022 Click gear for settings\n" +
             "\u2022 Use the gear to set automatic Sync frequency; 1 hour currently runs every 2 minutes for testing.\n" +
             "\u2022 Time To Sync in the title bar counts down to the next automatic Sync.\n" +
-            "\u2022 Daily Sync runs at 5 AM while the app is open. Sync flashes red and green until finished.\n" +
+            "\u2022 Daily Sync runs at 5 AM while the app is open. Sync stays red until finished.\n" +
             "\u2022 Clicking the X on a card hides it from that column.\n" +
             "\u2022 You can undo the last hide by clicking the undo button.\n" +
             "\u2022 An asterisk indicates a new entry.\n" +
@@ -204,24 +203,11 @@ public partial class MainWindow : Window
     private void StartSyncIndicator()
     {
         _idleSyncBackground = SyncButton.Background;
-        var brush = new SolidColorBrush();
-        SyncButton.Background = brush;
-        brush.BeginAnimation(SolidColorBrush.ColorProperty, new ColorAnimationUsingKeyFrames
-        {
-            Duration = TimeSpan.FromSeconds(1),
-            RepeatBehavior = RepeatBehavior.Forever,
-            KeyFrames =
-            {
-                new DiscreteColorKeyFrame(Colors.Red, KeyTime.FromTimeSpan(TimeSpan.Zero)),
-                new DiscreteColorKeyFrame(Colors.Green, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(500)))
-            }
-        });
+        SyncButton.Background = Brushes.Red;
     }
 
     private void StopSyncIndicator()
     {
-        if (SyncButton.Background is SolidColorBrush brush)
-            brush.BeginAnimation(SolidColorBrush.ColorProperty, null);
         SyncButton.Background = _idleSyncBackground;
     }
 

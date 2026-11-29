@@ -85,8 +85,8 @@ enabled, **Time To Sync** beside Jesse Liberty in the title bar counts down in
 hours, minutes, and seconds; **Never** hides the countdown. Hourly intervals start
 when settings are saved or the app starts; missed runs are not queued, and a sync
 already in progress is not overlapped. Sync remains available between automatic
-runs. During either kind of sync its button alternates red and green, then returns
-to its usual color. Closing Settings with the window's X discards changes.
+runs. During either kind of sync its button stays red until the sync finishes,
+then returns to green. Closing Settings with the window's X discards changes.
 Automatic sync waits while a video player is open, preserving its pending deadline
 until playback closes so watch badges and resume positions stay current.
 

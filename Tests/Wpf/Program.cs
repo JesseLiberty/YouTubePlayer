@@ -18,6 +18,7 @@ internal static class Program
         WebDialogVerification.RunAsync().GetAwaiter().GetResult();
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         VerifySettingsDialog();
+        SyncColorVerification.Run();
         var player = new PlayerWindow("test", "Window sizing verification", 0);
         try
         {
@@ -252,17 +253,15 @@ internal static class Program
         typeof(MainWindow).GetMethod("StartSyncIndicator", BindingFlags.Instance | BindingFlags.NonPublic)!
             .Invoke(window, null);
         var brush = (SolidColorBrush)button.Background;
-        PumpUntil(() => brush.Color == Colors.Red);
-        PumpUntil(() => brush.Color == Colors.Green);
-        PumpUntil(() => brush.Color == Colors.Red);
+        Require(brush.Color == Colors.Red, "Sync button did not turn red immediately.");
         Require(Descendants<Border>(button).Any(border => ReferenceEquals(border.Background, brush)),
-            "Disabled sync button does not display the alternating background.");
+            "Disabled sync button does not display the red background.");
         typeof(MainWindow).GetMethod("StopSyncIndicator", BindingFlags.Instance | BindingFlags.NonPublic)!
             .Invoke(window, null);
         Require(ReferenceEquals(button.Background, original) && !brush.HasAnimatedProperties,
             "Sync did not restore the original color and stop the animation.");
         button.IsEnabled = true;
-        Console.WriteLine("PASS: gear placement and red/green sync animation, including disabled display and color restoration.");
+        Console.WriteLine("PASS: gear placement and sync indicator, including disabled display and color restoration.");
     }
 
     private static void Require(bool condition, string message)
